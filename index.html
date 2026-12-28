@@ -60,8 +60,7 @@
 
   /* ---------- profile picker ---------- */
   .picker{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:var(--s4);overflow-y:auto;
-    background:radial-gradient(70% 55% at 50% 0%,rgba(229,9,20,.16),transparent 70%),
-               radial-gradient(50% 40% at 85% 90%,rgba(80,40,180,.14),transparent 70%),#0b0b0b;
+    background:#141414;
     transition:opacity .7s var(--ease),visibility 0s}
   .picker.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s var(--ease),visibility 0s linear .75s}
   .picker-inner{text-align:center;max-width:960px;width:100%}
@@ -74,22 +73,15 @@
     animation:rise .9s var(--ease) both;animation-delay:calc(.16s + var(--i)*.09s);
     transition:color .3s ease,transform .55s var(--ease),opacity .45s ease}
   .profile .avatar{position:relative;width:clamp(128px,17vw,184px);aspect-ratio:1;border-radius:8px;display:grid;place-items:center;
-    background:linear-gradient(150deg,var(--c1),var(--c2));overflow:hidden;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -24px 48px rgba(0,0,0,.35),0 16px 40px rgba(0,0,0,.5);
-    transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
-  .profile .avatar::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
-    transform:translateX(-120%);transition:transform .8s var(--ease)}
+    background:var(--c1);overflow:hidden;box-shadow:none;
+    transition:transform .55s var(--ease)}
   .profile .avatar svg{position:absolute;inset:0;width:100%;height:100%;display:block;
     transition:transform .7s var(--ease-soft)}
   .profile .p-name{font-size:var(--fs-m);line-height:1.3;max-width:168px;transition:color .3s ease}
   .profile .p-sub{font-size:var(--fs-s);color:#6d6d6e;letter-spacing:.04em;margin-top:calc(var(--s1)*-1)}
   .profile .p-key{font-size:var(--fs-s);color:#6d6d6e;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:0 6px;line-height:1.6}
   .profile:hover,.profile:focus-visible{color:#fff;outline:none}
-  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.08) translateY(-4px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -24px 48px rgba(0,0,0,.3),
-      0 0 0 3px #fff,0 24px 64px rgba(0,0,0,.65),0 0 56px var(--glow)}
-  .profile:hover .avatar::after,.profile:focus-visible .avatar::after{transform:translateX(120%)}
+  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.06);box-shadow:none}
   .profile:hover .avatar svg{transform:scale(1.12)}
   .picker.choosing .profile{opacity:0;transform:scale(.92)}
   .picker.choosing .profile.chosen{opacity:1;transform:scale(1.6);color:#fff;z-index:2}
@@ -121,7 +113,7 @@
     transition:background .3s ease,transform .45s var(--ease)}
   .who:hover{background:var(--glass-1);transform:translateY(-1px)}
   .who .avatar{width:32px;height:32px;border-radius:4px;display:grid;place-items:center;
-    background:linear-gradient(150deg,var(--c1,#e50914),var(--c2,#7a040b));flex:none}
+    background:var(--c1,#e50914);flex:none}
   .who .avatar{overflow:hidden}.who .avatar svg{width:100%;height:100%;display:block}
   .who span{font-size:var(--fs-s);letter-spacing:.04em;white-space:nowrap}
   .who .caret{transition:transform .4s var(--ease)}
@@ -135,7 +127,7 @@
     transition:background .3s ease,border-color .3s ease,transform .45s var(--ease)}
   .switch-profile svg{width:16px;height:16px;flex:none}
   .switch-profile:hover{background:rgba(255,255,255,.16);border-color:#fff;transform:translateY(-1px)}
-  .who .avatar{width:36px;height:36px;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+  .who .avatar{width:36px;height:36px;border-radius:5px;box-shadow:none}
   .ctl.cc{font-size:11px;font-weight:800;letter-spacing:.06em}
   .trailer-shell.captions-off .caption{visibility:hidden}
   @media (max-width:640px){
@@ -675,9 +667,8 @@
   .profile .avatar{width:clamp(148px,16.5vw,182px);border-radius:7px}
   .profile .avatar .you-badge{position:absolute;left:8px;top:8px;z-index:3;padding:2px 8px;border-radius:3px;
     background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-    box-shadow:0 6px 18px rgba(0,0,0,.45)}
-  .profile.is-bharath .avatar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 2px rgba(255,255,255,.85),
-    0 18px 48px rgba(0,0,0,.55),0 0 48px rgba(229,9,20,.45)}
+    box-shadow:none}
+  .profile.is-bharath .avatar{box-shadow:none}
 
   /* ---------- smoothness pass: transform + opacity only, short durations ----------
      No blur, no backdrop-filter, no animated shadows or layout properties.
@@ -702,11 +693,8 @@
   .picker.gone{transition:opacity .3s var(--ease-soft),visibility 0s linear .32s}
   .picker-logo,.picker h1,.picker-note{animation-duration:.45s}
   .profile{animation-duration:.45s;transition:color .18s var(--ease-soft),transform .32s var(--ease-soft),opacity .25s var(--ease-soft)}
-  .profile .avatar{transition:transform .18s var(--ease-soft);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px rgba(0,0,0,.45)}
-  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.06) translateY(-3px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px #fff,0 14px 34px rgba(0,0,0,.55)}
-  .profile .avatar::after{transition:transform .45s var(--ease-soft)}
+  .profile .avatar{transition:transform .18s var(--ease-soft);box-shadow:none}
+  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.06);box-shadow:none}
   .profile .avatar svg{transition:transform .3s var(--ease-soft)}
   .profile:hover .avatar svg{transform:scale(1.06)}
   .picker.choosing .profile{opacity:0;transform:scale(.96);filter:none}
@@ -910,7 +898,7 @@
     text-decoration:none;transition:background .18s ease}
   .menu-row:hover{background:var(--glass-1)}
   .menu-row .avatar{position:relative;width:32px;height:32px;border-radius:5px;overflow:hidden;flex:none;
-    background:linear-gradient(150deg,var(--c1,#e50914),var(--c2,#7a040b))}
+    background:var(--c1,#e50914)}
   .menu-row .avatar svg{width:100%;height:100%;display:block}
   .menu-row .m-sub{display:block;color:var(--faint);font-size:var(--fs-s)}
   .menu-row[aria-current="true"]{background:rgba(229,9,20,.14)}
@@ -1152,12 +1140,8 @@
   .picker-logo,.picker h1,.picker-note{animation-duration:.8s}
   .profile{animation-duration:.75s;animation-delay:calc(.1s + var(--i)*.07s);
     transition:color .45s ease,transform .65s var(--ease-soft),opacity .5s ease}
-  .profile .avatar{transition:transform .55s var(--ease-soft),box-shadow .55s var(--ease-soft)}
-  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.045) translateY(-2px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px #fff,
-      0 18px 44px rgba(0,0,0,.55),0 0 34px var(--glow)}
-  .profile .avatar::after{background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 64%);
-    transition:transform 1s var(--ease-soft)}
+  .profile .avatar{transition:transform .55s var(--ease-soft)}
+  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.06);box-shadow:none}
   .profile .avatar svg{transition:transform .65s var(--ease-soft)}
   .profile:hover .avatar svg,.profile:focus-visible .avatar svg{transform:scale(1.04)}
   .profile .p-name{transition:color .45s ease,transform .55s var(--ease-soft)}
@@ -1214,18 +1198,10 @@
   .profile .p-sub{display:flex;align-items:center;justify-content:center;
     width:100%;max-width:100%;min-height:44px;padding:5px 8px;border-radius:999px;
     text-align:center;font-size:11.5px;line-height:1.35;font-weight:500;letter-spacing:.01em;
-    color:color-mix(in srgb,var(--c1) 32%,#d8d5d0);opacity:1;
-    background:linear-gradient(180deg,
-      color-mix(in srgb,var(--c1) 14%,rgba(255,255,255,.03)),
-      color-mix(in srgb,var(--c1) 7%,transparent));
-    border:1px solid color-mix(in srgb,var(--c1) 20%,transparent);
+    color:#5c5c5c;opacity:1;background:none;border:0;
     transition:color .35s ease,background .35s ease,border-color .35s ease}
   .profile:hover .p-sub,.profile:focus-visible .p-sub{
-    color:color-mix(in srgb,var(--c1) 22%,#f2f0ec);
-    background:linear-gradient(180deg,
-      color-mix(in srgb,var(--c1) 19%,rgba(255,255,255,.04)),
-      color-mix(in srgb,var(--c1) 10%,transparent));
-    border-color:color-mix(in srgb,var(--c1) 28%,transparent)}
+    color:#a6a6a6;background:none;border-color:transparent}
   .hero-cut-note{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;
     padding:7px 14px 7px 12px;border-radius:999px;max-width:100%;
     background:color-mix(in srgb,var(--profile) 24%,rgba(11,11,11,.72));
@@ -1256,7 +1232,7 @@
       linear-gradient(160deg,color-mix(in srgb,var(--cut2,#7a040b) 52%,#070708),#070708 74%)}
   .cut-transition.play{pointer-events:auto;animation:cutFade 1.5s var(--ease-soft) both}
   @keyframes cutFade{0%{opacity:0}16%{opacity:1}70%{opacity:1}100%{opacity:0}}
-  .cut-flash{position:absolute;inset:0;opacity:0;pointer-events:none;
+  .cut-flash{display:none;position:absolute;inset:0;opacity:0;pointer-events:none;
     background:radial-gradient(58% 48% at 50% 44%,
       color-mix(in srgb,var(--cut,#e50914) 72%,#fff) 0%,
       color-mix(in srgb,var(--cut,#e50914) 38%,transparent) 46%,transparent 74%)}
@@ -1377,16 +1353,13 @@
   .cut-card{position:relative;z-index:2;text-align:center;padding:24px;
     max-width:min(760px,94vw);display:grid;justify-items:center}
   .cut-avatar{width:88px;height:88px;border-radius:16px;overflow:hidden;display:block;
-    background:linear-gradient(150deg,var(--cut,#e50914),var(--cut2,#7a040b));
-    box-shadow:0 0 0 2px rgba(255,255,255,.85),0 22px 54px rgba(0,0,0,.6),
-      0 0 58px color-mix(in srgb,var(--cut,#e50914) 72%,transparent)}
+    background:var(--cut,#e50914);box-shadow:none}
   .cut-avatar svg{width:100%;height:100%;display:block}
   .cut-eyebrow{margin:22px 0 0;font-size:13px;font-weight:800;letter-spacing:.32em;
     text-transform:uppercase;color:color-mix(in srgb,var(--cut,#e50914) 48%,#fff)}
   .cut-title{margin:8px 0 0;font-family:"Bebas Neue","Arial Narrow",sans-serif;
     font-size:clamp(54px,9.5vw,102px);line-height:.94;letter-spacing:.02em;color:#fff;
-    text-shadow:0 12px 54px rgba(0,0,0,.72),
-      0 0 44px color-mix(in srgb,var(--cut,#e50914) 58%,transparent)}
+    text-shadow:none}
   .cut-focus{margin:14px 0 0;max-width:560px;font-size:clamp(15px,2.2vw,18px);
     line-height:1.5;color:#f2f2f2;text-shadow:0 2px 16px rgba(0,0,0,.8)}
   .cut-bar{display:block;width:190px;height:4px;margin-top:26px;border-radius:999px;
@@ -1431,7 +1404,6 @@
   .profile{width:var(--tile);gap:9px;color:#808080}
   .profile .avatar{width:var(--tile);border:3px solid transparent;border-radius:4px;box-shadow:none;background:var(--c1)}
   .profile.is-bharath .avatar{box-shadow:none}
-  .profile .avatar::after{display:none}
   .profile .avatar .you-badge{display:none}
   .profile .p-name{width:100%;max-width:100%;font-size:15px;font-weight:400;line-height:1.3;
     color:#808080;text-align:center}
@@ -1440,11 +1412,11 @@
     letter-spacing:0;color:#5c5c5c;text-align:center;opacity:1}
   .profile .p-key{display:none}
   .profile:hover,.profile:focus-visible{color:#fff}
-  .profile:hover .avatar,.profile:focus-visible .avatar{transform:none;box-shadow:none;border-color:#fff}
+  .profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.06);box-shadow:none;border-color:#fff}
   .profile:hover .avatar svg,.profile:focus-visible .avatar svg{transform:none}
   .profile:hover .p-name,.profile:focus-visible .p-name{color:#fff;transform:none}
   .profile:hover .p-sub,.profile:focus-visible .p-sub{color:#a6a6a6;background:none;border-color:transparent}
-  .profile:active .avatar{transform:none}
+  .profile:active .avatar{transform:scale(1.02)}
   .picker-sound{border-color:transparent;background:transparent;color:#808080;backdrop-filter:none;-webkit-backdrop-filter:none}
   .picker-sound:hover{background:transparent;border-color:transparent;color:#fff;transform:none}
   .manage-profiles{margin-top:54px;padding:9px 26px;border:1px solid #808080;background:transparent;
@@ -1454,7 +1426,7 @@
   .picker.choosing .manage-profiles{opacity:0;pointer-events:none}
   .profile .edit-badge{position:absolute;inset:0;z-index:3;display:none;place-items:center;
     background:rgba(0,0,0,.45);color:#fff}
-  .profile .edit-badge svg{position:static;width:32px;height:32px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
+  .profile .edit-badge svg{position:static;width:32px;height:32px;filter:none}
   .picker.managing .profile .edit-badge{display:grid}
   .picker.managing .profile .p-name{color:#b3b3b3}
   @media (max-width:900px){.profiles{flex-wrap:wrap}}
@@ -1506,7 +1478,7 @@
     <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5a2.8 2.8 0 0 1 4 4L8.5 20H4.5v-4Z"/><path d="m14.5 6 4 4"/></symbol>
     <symbol id="i-face-bharath" viewBox="0 0 120 120"><path d="M2 120c2-22 24-33 58-33s56 11 58 33Z" fill="#14213d"/><path d="M44 88l16 14 16-14-5 32H49Z" fill="#1e3a5f"/><path d="M44 88l16 14 16-14" fill="none" stroke="#0b1526" stroke-width="3" stroke-linejoin="round"/><path d="M14 108h9l4-7 6 12 4-5h9" fill="none" stroke="#46d369" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 90l14 17 14-17" fill="none" stroke="#e50914" stroke-width="4" stroke-linecap="round"/><rect x="52" y="104" width="16" height="15" rx="2.5" fill="#fff"/><rect x="55" y="108" width="10" height="3" rx="1.5" fill="#e50914"/><rect x="55" y="113" width="7" height="2.6" rx="1.3" fill="#9ca3af"/><rect x="50" y="74" width="20" height="20" rx="6" fill="#eec39e"/><circle cx="34" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="86" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="34" cy="56" r="2.3" fill="#c98a5f"/><circle cx="86" cy="56" r="2.3" fill="#c98a5f"/><path d="M35 36q0-16 25-16t25 16l-1.5 27q-.8 15-11.5 22.5Q66 90 60 90q-6 0-11.5-4.5Q38 78 36.5 63Z" fill="#f6d9c2"/><path d="M34 52C32 38 34 24 44 15C52 7 68 6 78 13C87 19 89 34 86.5 52C85 42 82 34 74 30C64 25 50 25 42 31C37 35 35 43 34 52Z" fill="#14100d"/><path d="M37 44.5q8-3.2 16-1.2M67 43.3q8-2 16 1.2" fill="none" stroke="#b08968" stroke-width="3.6" stroke-linecap="round"/><path d="M60 56q2.5 9-1 12-3 2.4-6.5.4" fill="none" stroke="#c98a5f" stroke-width="2.8" stroke-linecap="round"/><path d="M33.5 48.5h25l-2.4 14q-.8 4.8-5.6 4.8h-8.4q-4.8 0-5.6-4.8Z" fill="#101216"/><path d="M61.5 48.5h25l-2.4 14q-.8 4.8-5.6 4.8h-8.4q-4.8 0-5.6-4.8Z" fill="#101216"/><path d="M58.5 51.5q1.5-2.2 3 0" fill="none" stroke="#101216" stroke-width="3.6" stroke-linecap="round"/><path d="M33.5 51 29 48.6M86.5 51 91 48.6" stroke="#101216" stroke-width="3.6" stroke-linecap="round"/><path d="M50 76.5q10 5 20 0" fill="none" stroke="#b85a48" stroke-width="3.2" stroke-linecap="round"/><path d="M54 81.5q6 2.4 12 0" fill="none" stroke="rgba(184,90,72,.4)" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-8 93 103)"><rect x="73" y="89" width="42" height="30" rx="4" fill="#166534" stroke="#052e16" stroke-width="2"/><path d="M78 96h12M78 112h16M102 94v10M84 96v8" stroke="#86efac" stroke-width="2.2" stroke-linecap="round"/><rect x="88" y="97" width="14" height="12" rx="2" fill="#111827"/><path d="M91 97v-3M96 97v-3M101 97v-3M91 112v-3M96 112v-3M101 112v-3" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/><circle cx="79" cy="114" r="2.4" fill="#f5b50a"/><circle cx="109" cy="114" r="2.4" fill="#f5b50a"/></g><circle cx="74" cy="114" r="8" fill="#f6d9c2"/></symbol>
-    <symbol id="i-face-recruiter" viewBox="0 0 120 120"><path d="M22 108V52Q22 14 60 14t38 38v56q-12-8-15-26V42H37v40q-3 18-15 26Z" fill="#9a3412"/><path d="M6 120c3-22 25-33 54-33s51 11 54 33Z" fill="#17233f"/><path d="M46 90h28L60 114Z" fill="#fff"/><path d="M46 90l14 24 14-24-7-3-7 12-7-12Z" fill="#0f1830"/><circle cx="60" cy="106" r="3.6" fill="#f5b50a"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#e8a87c"/><ellipse cx="60" cy="54" rx="30" ry="33" fill="#f2c29b"/><path d="M30 50q0-31 30-32 30 1 30 32-8-16-21-20-21-6-32 5-5 5-7 15Z" fill="#b45309"/><circle cx="27" cy="71" r="5" fill="#f5b50a"/><path d="M38 46q7-4 14-1M68 45q7-3 14 1" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="45" cy="55" rx="5.6" ry="4.5" fill="#fff"/><ellipse cx="75" cy="55" rx="5.6" ry="4.5" fill="#fff"/><circle cx="45" cy="55" r="2.9" fill="#166534"/><circle cx="75" cy="55" r="2.9" fill="#166534"/><circle cx="45" cy="55" r="1.4" fill="#120b06"/><circle cx="75" cy="55" r="1.4" fill="#120b06"/><path d="M60 59q3 7-1 10-3 2-5 0" fill="none" stroke="#c97e52" stroke-width="2.8" stroke-linecap="round"/><path d="M47 75q11 9 23 1" fill="none" stroke="#b23a48" stroke-width="3.4" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><path d="M100 100l13 14" stroke="#0b1f3a" stroke-width="11" stroke-linecap="round"/><g transform="rotate(-5 85 84)"><rect x="68" y="61" width="34" height="46" rx="4" fill="#fff"/><rect x="74" y="68" width="22" height="6.5" rx="3.2" fill="#1d7fe0"/><rect x="74" y="79" width="22" height="4" rx="2" fill="#cbd5e1"/><rect x="74" y="86" width="17" height="4" rx="2" fill="#cbd5e1"/><path d="M75 99l6.5 6.5L95 91" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="85" cy="84" r="31" fill="rgba(191,219,254,.16)" stroke="#0b1f3a" stroke-width="7"/><circle cx="111" cy="110" r="9" fill="#f2c29b"/><path d="M105 105q6-3 11 2" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-face-recruiter" viewBox="0 0 120 120"><path d="M22 108V52Q22 14 60 14t38 38v56q-12-8-15-26V42H37v40q-3 18-15 26Z" fill="#9a3412"/><path d="M6 120c3-22 25-33 54-33s51 11 54 33Z" fill="#17233f"/><path d="M46 90h28L60 114Z" fill="#fff"/><path d="M46 90l14 24 14-24-7-3-7 12-7-12Z" fill="#0f1830"/><circle cx="60" cy="106" r="3.6" fill="#f5b50a"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#e8a87c"/><ellipse cx="60" cy="54" rx="30" ry="33" fill="#f2c29b"/><path d="M30 50q0-31 30-32 30 1 30 32-8-16-21-20-21-6-32 5-5 5-7 15Z" fill="#b45309"/><circle cx="27" cy="71" r="5" fill="#f5b50a"/><path d="M38 46q7-4 14-1M68 45q7-3 14 1" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="45" cy="55" rx="5.6" ry="4.5" fill="#fff"/><ellipse cx="75" cy="55" rx="5.6" ry="4.5" fill="#fff"/><circle cx="45" cy="55" r="2.9" fill="#166534"/><circle cx="75" cy="55" r="2.9" fill="#166534"/><circle cx="45" cy="55" r="1.4" fill="#120b06"/><circle cx="75" cy="55" r="1.4" fill="#120b06"/><path d="M60 59q3 7-1 10-3 2-5 0" fill="none" stroke="#c97e52" stroke-width="2.8" stroke-linecap="round"/><path d="M47 75q11 9 23 1" fill="none" stroke="#b23a48" stroke-width="3.4" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><path d="M101 101l12 13" stroke="#0b1f3a" stroke-width="10" stroke-linecap="round"/><g transform="rotate(-5 83 83)"><rect x="64" y="58" width="38" height="50" rx="4" fill="#fff"/><rect x="70" y="65" width="26" height="7" rx="3.5" fill="#1d7fe0"/><rect x="70" y="77" width="26" height="4.4" rx="2.2" fill="#cbd5e1"/><rect x="70" y="85" width="20" height="4.4" rx="2.2" fill="#cbd5e1"/><path d="M72 99l6.5 6.5L92 91" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="86" cy="86" r="24" fill="none" stroke="#0b1f3a" stroke-width="6.5"/><circle cx="112" cy="112" r="8.5" fill="#f2c29b"/><path d="M106 107q6-3 11 2" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/></symbol>
     <symbol id="i-face-manager" viewBox="0 0 120 120"><path d="M6 120c3-23 24-33 54-33s51 10 54 33Z" fill="#f8fafc"/><path d="M44 90h32L60 118Z" fill="#6d28d9"/><path d="M55 92h10l-2 16h-6Z" fill="#f5b50a"/><path d="M44 90l16 28-14 2-8-24Z" fill="#e2e8f0"/><path d="M76 90L60 118l14 2 8-24Z" fill="#e2e8f0"/><path d="M34 98v22M86 98v22" stroke="#cbd5e1" stroke-width="3"/><rect x="20" y="104" width="17" height="14" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="2.4"/><rect x="24" y="97" width="4" height="11" rx="2" fill="#1d7fe0"/><rect x="30" y="98" width="4" height="10" rx="2" fill="#e50914"/><circle cx="90" cy="106" r="2.6" fill="#94a3b8"/><circle cx="90" cy="114" r="2.6" fill="#94a3b8"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#c97e52"/><circle cx="30" cy="55" r="8" fill="#d99a5c"/><circle cx="90" cy="55" r="8" fill="#d99a5c"/><ellipse cx="60" cy="53" rx="30" ry="33" fill="#e8b07d"/><circle cx="30" cy="40" r="11" fill="#e5e7eb"/><circle cx="90" cy="40" r="11" fill="#e5e7eb"/><circle cx="34" cy="30" r="8" fill="#f3f4f6"/><circle cx="86" cy="30" r="8" fill="#f3f4f6"/><path d="M43 39q17-5 34 0M46 45q14-4 28 0" fill="none" stroke="rgba(146,64,14,.35)" stroke-width="2.4" stroke-linecap="round"/><path d="M34 64q2 29 26 31 24-2 26-31l-8 1q-2 19-18 21-16-2-18-21Z" fill="#e5e7eb"/><path d="M36 49q9-6 19-2M65 47q10-4 19 2" fill="none" stroke="#f3f4f6" stroke-width="6" stroke-linecap="round"/><ellipse cx="46" cy="56" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="74" cy="56" rx="5.6" ry="4.4" fill="#fff"/><circle cx="46" cy="56" r="2.8" fill="#1c1008"/><circle cx="74" cy="56" r="2.8" fill="#1c1008"/><circle cx="47.1" cy="54.9" r="1" fill="#fff"/><circle cx="75.1" cy="54.9" r="1" fill="#fff"/><circle cx="46" cy="55" r="12.5" fill="none" stroke="#111827" stroke-width="3.6"/><circle cx="74" cy="55" r="12.5" fill="none" stroke="#111827" stroke-width="3.6"/><path d="M58.5 53h3M33.5 52 27 49M86.5 52 93 49" stroke="#111827" stroke-width="3.6" stroke-linecap="round"/><path d="M60 59q3 8-1 11-3 2-6 0" fill="none" stroke="#b96f35" stroke-width="3" stroke-linecap="round"/><ellipse cx="51" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(12 51 72)"/><ellipse cx="69" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(-12 69 72)"/><path d="M50 78q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M50 78q10 8 20 0" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="82" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
     <symbol id="i-face-engineer" viewBox="0 0 120 120"><path d="M8 120c3-21 23-31 52-31s49 10 52 31Z" fill="#14532d"/><path d="M42 91q18 13 36 0l-4 29H46Z" fill="#166534"/><path d="M54 102v11M66 102v11" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#74431f"/><ellipse cx="60" cy="55" rx="30" ry="33" fill="#8d5524"/><circle cx="38" cy="32" r="11" fill="#160f0a"/><circle cx="56" cy="25" r="12" fill="#160f0a"/><circle cx="74" cy="28" r="11" fill="#160f0a"/><circle cx="87" cy="40" r="9" fill="#160f0a"/><circle cx="33" cy="44" r="9" fill="#160f0a"/><path d="M27 58a33 33 0 0 1 66 0" fill="none" stroke="#101820" stroke-width="7" stroke-linecap="round"/><rect x="17" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="85" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="22.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><rect x="90.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><path d="M40 49q7-4 14-1M66 48q7-3 14 1" fill="none" stroke="#160f0a" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="47" cy="57" rx="5.8" ry="4.5" fill="#fff"/><ellipse cx="73" cy="57" rx="5.8" ry="4.5" fill="#fff"/><circle cx="47" cy="57" r="2.9" fill="#120b06"/><circle cx="73" cy="57" r="2.9" fill="#120b06"/><circle cx="48.2" cy="55.8" r="1.1" fill="#fff"/><circle cx="74.2" cy="55.8" r="1.1" fill="#fff"/><path d="M60 60q3 7-1 10-3 2-5 0" fill="none" stroke="#5f3a17" stroke-width="2.8" stroke-linecap="round"/><path d="M46 74q14 12 28 0-3 11-14 11t-14-11Z" fill="#fff"/><path d="M46 74q14 12 28 0" fill="none" stroke="#5f3a17" stroke-width="3" stroke-linecap="round"/><path d="M94 80q-2 15-19 17" fill="none" stroke="#101820" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="97" r="4.6" fill="#101820"/><circle cx="41" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="79" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
     <symbol id="i-face-family" viewBox="0 0 120 120"><path d="M0 120c2-19 17-28 41-28s39 9 41 28Z" fill="#7c2d12"/><path d="M48 120c2-17 15-25 34-25s32 8 34 25Z" fill="#0d5c46"/><rect x="33" y="70" width="15" height="18" rx="6" fill="#e8a87c"/><ellipse cx="41" cy="50" rx="26" ry="29" fill="#f2c29b"/><path d="M15 48Q13 15 42 14q27 0 25 30-7-13-20-17-19-5-27 6-4 6-5 15Z" fill="#3a2415"/><path d="M25 46q6-4 12-1M46 45q6-3 12 1" fill="none" stroke="#3a2415" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="32" cy="53" rx="5" ry="4" fill="#fff"/><ellipse cx="51" cy="53" rx="5" ry="4" fill="#fff"/><circle cx="32" cy="53" r="2.6" fill="#1c1410"/><circle cx="51" cy="53" r="2.6" fill="#1c1410"/><path d="M41 56q2 6-1 8" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/><path d="M30 68q11 9 22 0-3 8-11 8t-11-8Z" fill="#fff"/><circle cx="25" cy="62" r="5" fill="rgba(229,9,20,.22)"/><rect x="76" y="74" width="13" height="16" rx="5" fill="#a86a38"/><path d="M56 60q0-24 26-24t26 24v28q0 7-8 5V64H64v29q-8 2-8-5Z" fill="#1d1108"/><ellipse cx="82" cy="61" rx="22" ry="25" fill="#c68642"/><path d="M60 56q2-20 22-20t22 20q-8-11-22-11t-22 11Z" fill="#1d1108"/><ellipse cx="74" cy="62" rx="4.6" ry="3.7" fill="#fff"/><ellipse cx="90" cy="62" rx="4.6" ry="3.7" fill="#fff"/><circle cx="74" cy="62" r="2.4" fill="#1c1008"/><circle cx="90" cy="62" r="2.4" fill="#1c1008"/><path d="M72 74q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M72 74q10 8 20 0" fill="none" stroke="#b23a48" stroke-width="2.8" stroke-linecap="round"/><circle cx="66" cy="69" r="4.6" fill="rgba(229,9,20,.22)"/><path d="M60 114s-14-9-14-18c0-5.4 4-9 8.6-9 2.5 0 4.3 1.2 5.4 2.9 1.1-1.7 2.9-2.9 5.4-2.9 4.6 0 8.6 3.6 8.6 9 0 9-14 18-14 18Z" fill="#e50914"/></symbol>
