@@ -1203,10 +1203,29 @@
   }
 
   /* ---------- profile differences, spelled out ----------
-     Picker subtitle names each cut's job, in that profile's own colour;
-     the home pill under the metadata says what this cut puts first. */
-  .profile .p-sub{max-width:190px;text-align:center;line-height:1.4;font-weight:600;
-    color:color-mix(in srgb,var(--c1) 52%,#fff);opacity:1}
+     Picker subtitle names each cut's job. The profile colour is blended
+     down into a soft grey tint on a faint wash of the same colour, so it
+     sits in the black instead of glowing on top of it. Each column is
+     exactly the tile's width, so name and subtitle align under the tile
+     and every subtitle chip is the same height. The home pill under the
+     metadata says what this cut puts first. */
+  .profile{width:clamp(148px,16.5vw,182px)}
+  .profile .p-name{width:100%;max-width:100%;text-align:center}
+  .profile .p-sub{display:flex;align-items:center;justify-content:center;
+    width:100%;max-width:100%;min-height:44px;padding:5px 8px;border-radius:999px;
+    text-align:center;font-size:11.5px;line-height:1.35;font-weight:500;letter-spacing:.01em;
+    color:color-mix(in srgb,var(--c1) 32%,#d8d5d0);opacity:1;
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--c1) 14%,rgba(255,255,255,.03)),
+      color-mix(in srgb,var(--c1) 7%,transparent));
+    border:1px solid color-mix(in srgb,var(--c1) 20%,transparent);
+    transition:color .35s ease,background .35s ease,border-color .35s ease}
+  .profile:hover .p-sub,.profile:focus-visible .p-sub{
+    color:color-mix(in srgb,var(--c1) 22%,#f2f0ec);
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--c1) 19%,rgba(255,255,255,.04)),
+      color-mix(in srgb,var(--c1) 10%,transparent));
+    border-color:color-mix(in srgb,var(--c1) 28%,transparent)}
   .hero-cut-note{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;
     padding:7px 14px 7px 12px;border-radius:999px;max-width:100%;
     background:color-mix(in srgb,var(--profile) 24%,rgba(11,11,11,.72));
@@ -1216,7 +1235,8 @@
   .hero-cut-note::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;
     background:var(--profile);box-shadow:0 0 0 4px color-mix(in srgb,var(--profile) 32%,transparent)}
   @media (max-width:640px){
-    .profile .p-sub{display:block;font-size:11px;max-width:118px}
+    .profile{width:min(26.5vw,112px)}
+    .profile .p-sub{font-size:10.5px;max-width:100%;min-height:46px;padding:4px 6px}
     .hero-copy{padding-bottom:132px}
     .hero-desc{-webkit-line-clamp:3}
     .hero-cut-note{font-size:12.5px;padding:6px 12px 6px 10px}
@@ -1394,6 +1414,59 @@
   @media (prefers-reduced-motion:reduce){
     .cut-transition{display:none !important}
   }
+
+  /* ---------- Who's watching, exactly like Netflix ----------
+     Flat black, lots of empty space, one centered row of small square
+     tiles. Names small and grey; white name + white tile border only
+     on hover/focus. Subtitle is tiny plain grey text, no chips.
+     Outlined Manage Profiles button below, Netflix style. */
+  .picker{--tile:clamp(108px,10.5vw,140px);background:#141414;padding:24px}
+  .picker-inner{max-width:920px}
+  .picker-logo{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:38px;margin:0;
+    font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:31px;font-weight:400;
+    letter-spacing:.05em;line-height:1;text-transform:none}
+  .picker h1{margin:0 0 30px;font-size:clamp(30px,3.4vw,44px);font-weight:500;
+    letter-spacing:0;line-height:1.15;color:#fff}
+  .profiles{flex-wrap:nowrap;gap:26px}
+  .profile{width:var(--tile);gap:9px;color:#808080}
+  .profile .avatar{width:var(--tile);border:3px solid transparent;border-radius:4px;box-shadow:none;background:var(--c1)}
+  .profile.is-bharath .avatar{box-shadow:none}
+  .profile .avatar::after{display:none}
+  .profile .avatar .you-badge{display:none}
+  .profile .p-name{width:100%;max-width:100%;font-size:15px;font-weight:400;line-height:1.3;
+    color:#808080;text-align:center}
+  .profile .p-sub{display:block;width:100%;max-width:100%;min-height:0;margin-top:-4px;padding:0;
+    background:none;border:0;border-radius:0;font-size:11px;font-weight:400;line-height:1.4;
+    letter-spacing:0;color:#5c5c5c;text-align:center;opacity:1}
+  .profile .p-key{display:none}
+  .profile:hover,.profile:focus-visible{color:#fff}
+  .profile:hover .avatar,.profile:focus-visible .avatar{transform:none;box-shadow:none;border-color:#fff}
+  .profile:hover .avatar svg,.profile:focus-visible .avatar svg{transform:none}
+  .profile:hover .p-name,.profile:focus-visible .p-name{color:#fff;transform:none}
+  .profile:hover .p-sub,.profile:focus-visible .p-sub{color:#a6a6a6;background:none;border-color:transparent}
+  .profile:active .avatar{transform:none}
+  .picker-sound{border-color:transparent;background:transparent;color:#808080;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .picker-sound:hover{background:transparent;border-color:transparent;color:#fff;transform:none}
+  .manage-profiles{margin-top:54px;padding:9px 26px;border:1px solid #808080;background:transparent;
+    color:#808080;font-size:13px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+    transition:color .25s ease,border-color .25s ease,opacity .4s ease}
+  .manage-profiles:hover,.manage-profiles:focus-visible{color:#fff;border-color:#fff}
+  .picker.choosing .manage-profiles{opacity:0;pointer-events:none}
+  .profile .edit-badge{position:absolute;inset:0;z-index:3;display:none;place-items:center;
+    background:rgba(0,0,0,.45);color:#fff}
+  .profile .edit-badge svg{position:static;width:32px;height:32px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
+  .picker.managing .profile .edit-badge{display:grid}
+  .picker.managing .profile .p-name{color:#b3b3b3}
+  @media (max-width:900px){.profiles{flex-wrap:wrap}}
+  @media (max-width:640px){
+    .picker{--tile:min(27vw,108px);padding:20px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .picker-logo{top:calc(12px + env(safe-area-inset-top,0px));left:18px;font-size:24px}
+    .picker h1{font-size:30px;margin-bottom:26px}
+    .profiles{gap:24px 18px;max-width:380px;margin-inline:auto}
+    .profile .p-name{font-size:13.5px}
+    .profile .p-sub{font-size:10.5px}
+    .manage-profiles{margin-top:42px;padding:8px 20px;font-size:12px}
+  }
 </style>
 </head>
 <body class="locked">
@@ -1431,11 +1504,12 @@
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m0 0 4.2-4.2M12 14.5 7.8 10.3"/><path d="M4 17.5v1.6A1.9 1.9 0 0 0 5.9 21h12.2A1.9 1.9 0 0 0 20 19.1v-1.6"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.6H3.6V21h3.3V8.6ZM5.2 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 7.4c0-.7 0-1.4-.1-1.8h2.9l.1 1.5h.1c.4-.7 1.4-1.8 3.1-1.8 2.2 0 3.9 1.4 3.9 4.5V21h-3.3v-7.4c0-1.7-.6-2.9-2.1-2.9-1.1 0-1.8.8-2.1 1.5-.1.3-.1.6-.1 1V21h-3.3V10.4Z"/></symbol>
     <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
-    <symbol id="i-face-bharath" viewBox="0 0 120 120"><circle cx="60" cy="56" r="47" fill="rgba(255,255,255,.20)"/><circle cx="104" cy="14" r="20" fill="rgba(255,214,64,.35)"/><circle cx="10" cy="104" r="18" fill="rgba(0,0,0,.22)"/><path d="M2 120c2-22 24-33 58-33s56 11 58 33Z" fill="#14213d"/><path d="M44 88l16 14 16-14-5 32H49Z" fill="#1e3a5f"/><path d="M44 88l16 14 16-14" fill="none" stroke="#0b1526" stroke-width="3" stroke-linejoin="round"/><path d="M14 108h9l4-7 6 12 4-5h9" fill="none" stroke="#46d369" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 90l14 17 14-17" fill="none" stroke="#e50914" stroke-width="4" stroke-linecap="round"/><rect x="52" y="104" width="16" height="15" rx="2.5" fill="#fff"/><rect x="55" y="108" width="10" height="3" rx="1.5" fill="#e50914"/><rect x="55" y="113" width="7" height="2.6" rx="1.3" fill="#9ca3af"/><rect x="50" y="74" width="20" height="20" rx="6" fill="#eec39e"/><path d="M50 78q10 7 20 0v8q-10 5-20 0Z" fill="rgba(0,0,0,.22)"/><circle cx="34" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="86" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="34" cy="56" r="2.3" fill="#c98a5f"/><circle cx="86" cy="56" r="2.3" fill="#c98a5f"/><path d="M35 36q0-16 25-16t25 16l-1.5 27q-.8 15-11.5 22.5Q66 90 60 90q-6 0-11.5-4.5Q38 78 36.5 63Z" fill="#f6d9c2"/><path d="M77 28q6.5 14 5.5 34-.8 15-11 23.5 7-12.5 7-29.5 0-14.5-1.5-28Z" fill="rgba(0,0,0,.12)"/><path d="M43 78q7 8.5 17 9.5 10-1 17-9.5" fill="none" stroke="rgba(180,110,70,.35)" stroke-width="2.6" stroke-linecap="round"/><path d="M34 52C32 38 34 24 44 15C52 7 68 6 78 13C87 19 89 34 86.5 52C85 42 82 34 74 30C64 25 50 25 42 31C37 35 35 43 34 52Z" fill="#14100d"/><path d="M34.5 52q-1.2-11 .8-20l3.2 2.4q-1.4 8.6-.6 17.6Z" fill="rgba(255,255,255,.10)"/><path d="M86 52q1.2-11-.8-20l-3.2 2.4q1.4 8.6.6 17.6Z" fill="rgba(255,255,255,.10)"/><path d="M43 29q1.5-10 9-15.5M55 26q2.5-9.5 10.5-13.5M67 27q4.5-7.5 12-9.5" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.2" stroke-linecap="round"/><path d="M40 20q14-8 32-5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.4" stroke-linecap="round"/><path d="M37 47q8-3 16-1M67 46q8-2 16 1" fill="none" stroke="#14100d" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="46" cy="55" rx="4.8" ry="3.1" fill="#fff"/><ellipse cx="74" cy="55" rx="4.8" ry="3.1" fill="#fff"/><circle cx="46" cy="55" r="2.2" fill="#2a1608"/><circle cx="74" cy="55" r="2.2" fill="#2a1608"/><circle cx="46.8" cy="54.2" r=".8" fill="#fff"/><circle cx="74.8" cy="54.2" r=".8" fill="#fff"/><path d="M39.8 53.6q5.2-3 10.4 0M69.8 53.6q5.2-3 10.4 0" fill="none" stroke="#8a5a3b" stroke-width="1.8" stroke-linecap="round"/><path d="M60 56q2.5 9-1 12-3 2.4-6.5.4" fill="none" stroke="#c98a5f" stroke-width="2.8" stroke-linecap="round"/><path d="M50 76.5q10 5 20 0" fill="none" stroke="#b85a48" stroke-width="3.2" stroke-linecap="round"/><path d="M54 81.5q6 2.4 12 0" fill="none" stroke="rgba(184,90,72,.4)" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-8 93 103)"><rect x="73" y="89" width="42" height="30" rx="4" fill="#166534" stroke="#052e16" stroke-width="2"/><path d="M78 96h12M78 112h16M102 94v10M84 96v8" stroke="#86efac" stroke-width="2.2" stroke-linecap="round"/><rect x="88" y="97" width="14" height="12" rx="2" fill="#111827"/><path d="M91 97v-3M96 97v-3M101 97v-3M91 112v-3M96 112v-3M101 112v-3" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/><circle cx="79" cy="114" r="2.4" fill="#f5b50a"/><circle cx="109" cy="114" r="2.4" fill="#f5b50a"/></g><circle cx="74" cy="114" r="8" fill="#f6d9c2"/></symbol>
-    <symbol id="i-face-recruiter" viewBox="0 0 120 120"><circle cx="56" cy="56" r="47" fill="rgba(255,255,255,.20)"/><circle cx="108" cy="102" r="20" fill="rgba(0,0,0,.20)"/><path d="M18 100V46Q18 13 53 13t35 33v54q-11-7-14-24V42H32v34q-3 17-14 24Z" fill="#9a3412"/><path d="M2 120c3-21 22-31 51-31s48 10 51 31Z" fill="#17233f"/><path d="M39 91h28L53 114Z" fill="#fff"/><path d="M39 91l14 23 14-23-7-3-7 12-7-12Z" fill="#0f1830"/><circle cx="53" cy="104" r="3.4" fill="#f5b50a"/><rect x="45" y="72" width="16" height="20" rx="6" fill="#e8a87c"/><ellipse cx="53" cy="54" rx="29" ry="32" fill="#f2c29b"/><path d="M24 50q0-30 29-31 29 1 29 31-8-15-20-19-20-6-31 5-5 5-7 14Z" fill="#b45309"/><path d="M31 30q14-9 30-5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-linecap="round"/><path d="M32 48q7-4 14-1M60 47q7-3 14 1" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="39" cy="57" rx="5.8" ry="4.4" fill="#fff"/><ellipse cx="67" cy="57" rx="5.8" ry="4.4" fill="#fff"/><circle cx="39" cy="57" r="2.8" fill="#166534"/><circle cx="67" cy="57" r="2.8" fill="#166534"/><circle cx="40" cy="55.8" r="1" fill="#fff"/><circle cx="68" cy="55.8" r="1" fill="#fff"/><path d="M53 60q3 7-1 10-3 2-5 0" fill="none" stroke="#c97e52" stroke-width="2.8" stroke-linecap="round"/><path d="M41 75q12 10 24 0-3 9-12 9t-12-9Z" fill="#fff"/><path d="M41 75q12 10 24 0" fill="none" stroke="#b23a48" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="72" r="4" fill="#f5b50a"/><circle cx="34" cy="68" r="5.6" fill="rgba(229,9,20,.22)"/><path d="M104 100l12 14" stroke="#0b1f3a" stroke-width="11" stroke-linecap="round"/><path d="M108 105l8 9" stroke="#f5b50a" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="82" r="26" fill="rgba(191,219,254,.40)" stroke="#0b1f3a" stroke-width="7"/><g transform="rotate(-8 88 82)"><rect x="75" y="64" width="26" height="36" rx="3" fill="#fff"/><rect x="79" y="69" width="18" height="5" rx="2" fill="#1d7fe0"/><rect x="79" y="78" width="18" height="3.4" rx="1.7" fill="#cbd5e1"/><rect x="79" y="84" width="14" height="3.4" rx="1.7" fill="#cbd5e1"/><path d="m80 94 4.5 4.5L93 90" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M70 66a22 22 0 0 1 12-9" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="108" r="8.5" fill="#f2c29b"/><path d="M104 103q6-3 11 2" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-face-manager" viewBox="0 0 120 120"><circle cx="60" cy="56" r="47" fill="rgba(255,255,255,.20)"/><circle cx="12" cy="16" r="19" fill="rgba(255,214,64,.32)"/><path d="M6 120c3-23 24-33 54-33s51 10 54 33Z" fill="#f8fafc"/><path d="M44 90h32L60 118Z" fill="#6d28d9"/><path d="M55 92h10l-2 16h-6Z" fill="#f5b50a"/><path d="M44 90l16 28-14 2-8-24Z" fill="#e2e8f0"/><path d="M76 90L60 118l14 2 8-24Z" fill="#e2e8f0"/><path d="M34 98v22M86 98v22" stroke="#cbd5e1" stroke-width="3"/><rect x="20" y="104" width="17" height="14" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="2.4"/><rect x="24" y="97" width="4" height="11" rx="2" fill="#1d7fe0"/><rect x="30" y="98" width="4" height="10" rx="2" fill="#e50914"/><circle cx="90" cy="106" r="2.6" fill="#94a3b8"/><circle cx="90" cy="114" r="2.6" fill="#94a3b8"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#c97e52"/><circle cx="30" cy="55" r="8" fill="#d99a5c"/><circle cx="90" cy="55" r="8" fill="#d99a5c"/><ellipse cx="60" cy="53" rx="30" ry="33" fill="#e8b07d"/><circle cx="30" cy="40" r="11" fill="#e5e7eb"/><circle cx="90" cy="40" r="11" fill="#e5e7eb"/><circle cx="34" cy="30" r="8" fill="#f3f4f6"/><circle cx="86" cy="30" r="8" fill="#f3f4f6"/><path d="M42 30q18-9 36 0" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/><path d="M43 39q17-5 34 0M46 45q14-4 28 0" fill="none" stroke="rgba(146,64,14,.35)" stroke-width="2.4" stroke-linecap="round"/><path d="M34 64q2 29 26 31 24-2 26-31l-8 1q-2 19-18 21-16-2-18-21Z" fill="#e5e7eb"/><path d="M36 49q9-6 19-2M65 47q10-4 19 2" fill="none" stroke="#f3f4f6" stroke-width="6" stroke-linecap="round"/><ellipse cx="46" cy="56" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="74" cy="56" rx="5.6" ry="4.4" fill="#fff"/><circle cx="46" cy="56" r="2.8" fill="#1c1008"/><circle cx="74" cy="56" r="2.8" fill="#1c1008"/><circle cx="47.1" cy="54.9" r="1" fill="#fff"/><circle cx="75.1" cy="54.9" r="1" fill="#fff"/><circle cx="46" cy="55" r="12.5" fill="rgba(255,255,255,.13)" stroke="#111827" stroke-width="3.6"/><circle cx="74" cy="55" r="12.5" fill="rgba(255,255,255,.13)" stroke="#111827" stroke-width="3.6"/><path d="M58.5 53h3M33.5 52 27 49M86.5 52 93 49" stroke="#111827" stroke-width="3.6" stroke-linecap="round"/><path d="M60 59q3 8-1 11-3 2-6 0" fill="none" stroke="#b96f35" stroke-width="3" stroke-linecap="round"/><ellipse cx="51" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(12 51 72)"/><ellipse cx="69" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(-12 69 72)"/><path d="M50 78q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M50 78q10 8 20 0" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="82" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
-    <symbol id="i-face-engineer" viewBox="0 0 120 120"><circle cx="60" cy="56" r="47" fill="rgba(255,255,255,.20)"/><circle cx="106" cy="16" r="19" fill="rgba(0,0,0,.20)"/><path d="M8 120c3-21 23-31 52-31s49 10 52 31Z" fill="#14532d"/><path d="M42 91q18 13 36 0l-4 29H46Z" fill="#166534"/><path d="M54 102v11M66 102v11" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#74431f"/><ellipse cx="60" cy="55" rx="30" ry="33" fill="#8d5524"/><circle cx="38" cy="32" r="11" fill="#160f0a"/><circle cx="56" cy="25" r="12" fill="#160f0a"/><circle cx="74" cy="28" r="11" fill="#160f0a"/><circle cx="87" cy="40" r="9" fill="#160f0a"/><circle cx="33" cy="44" r="9" fill="#160f0a"/><path d="M27 58a33 33 0 0 1 66 0" fill="none" stroke="#101820" stroke-width="7" stroke-linecap="round"/><rect x="17" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="85" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="22.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><rect x="90.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><path d="M40 49q7-4 14-1M66 48q7-3 14 1" fill="none" stroke="#160f0a" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="47" cy="57" rx="5.8" ry="4.5" fill="#fff"/><ellipse cx="73" cy="57" rx="5.8" ry="4.5" fill="#fff"/><circle cx="47" cy="57" r="2.9" fill="#120b06"/><circle cx="73" cy="57" r="2.9" fill="#120b06"/><circle cx="48.2" cy="55.8" r="1.1" fill="#fff"/><circle cx="74.2" cy="55.8" r="1.1" fill="#fff"/><path d="M60 60q3 7-1 10-3 2-5 0" fill="none" stroke="#5f3a17" stroke-width="2.8" stroke-linecap="round"/><path d="M46 74q14 12 28 0-3 11-14 11t-14-11Z" fill="#fff"/><path d="M46 74q14 12 28 0" fill="none" stroke="#5f3a17" stroke-width="3" stroke-linecap="round"/><path d="M94 80q-2 15-19 17" fill="none" stroke="#101820" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="97" r="4.6" fill="#101820"/><circle cx="41" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="79" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
-    <symbol id="i-face-family" viewBox="0 0 120 120"><circle cx="60" cy="54" r="48" fill="rgba(255,255,255,.22)"/><circle cx="108" cy="104" r="18" fill="rgba(0,0,0,.18)"/><path d="M0 120c2-19 17-28 41-28s39 9 41 28Z" fill="#7c2d12"/><path d="M48 120c2-17 15-25 34-25s32 8 34 25Z" fill="#0d5c46"/><rect x="33" y="70" width="15" height="18" rx="6" fill="#e8a87c"/><ellipse cx="41" cy="50" rx="26" ry="29" fill="#f2c29b"/><path d="M15 48Q13 15 42 14q27 0 25 30-7-13-20-17-19-5-27 6-4 6-5 15Z" fill="#3a2415"/><path d="M25 46q6-4 12-1M46 45q6-3 12 1" fill="none" stroke="#3a2415" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="32" cy="53" rx="5" ry="4" fill="#fff"/><ellipse cx="51" cy="53" rx="5" ry="4" fill="#fff"/><circle cx="32" cy="53" r="2.6" fill="#1c1410"/><circle cx="51" cy="53" r="2.6" fill="#1c1410"/><path d="M41 56q2 6-1 8" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/><path d="M30 68q11 9 22 0-3 8-11 8t-11-8Z" fill="#fff"/><circle cx="25" cy="62" r="5" fill="rgba(229,9,20,.22)"/><rect x="76" y="74" width="13" height="16" rx="5" fill="#a86a38"/><path d="M56 60q0-24 26-24t26 24v28q0 7-8 5V64H64v29q-8 2-8-5Z" fill="#1d1108"/><ellipse cx="82" cy="61" rx="22" ry="25" fill="#c68642"/><path d="M60 56q2-20 22-20t22 20q-8-11-22-11t-22 11Z" fill="#1d1108"/><ellipse cx="74" cy="62" rx="4.6" ry="3.7" fill="#fff"/><ellipse cx="90" cy="62" rx="4.6" ry="3.7" fill="#fff"/><circle cx="74" cy="62" r="2.4" fill="#1c1008"/><circle cx="90" cy="62" r="2.4" fill="#1c1008"/><path d="M72 74q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M72 74q10 8 20 0" fill="none" stroke="#b23a48" stroke-width="2.8" stroke-linecap="round"/><circle cx="66" cy="69" r="4.6" fill="rgba(229,9,20,.22)"/><path d="M60 114s-14-9-14-18c0-5.4 4-9 8.6-9 2.5 0 4.3 1.2 5.4 2.9 1.1-1.7 2.9-2.9 5.4-2.9 4.6 0 8.6 3.6 8.6 9 0 9-14 18-14 18Z" fill="#e50914"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5a2.8 2.8 0 0 1 4 4L8.5 20H4.5v-4Z"/><path d="m14.5 6 4 4"/></symbol>
+    <symbol id="i-face-bharath" viewBox="0 0 120 120"><path d="M2 120c2-22 24-33 58-33s56 11 58 33Z" fill="#14213d"/><path d="M44 88l16 14 16-14-5 32H49Z" fill="#1e3a5f"/><path d="M44 88l16 14 16-14" fill="none" stroke="#0b1526" stroke-width="3" stroke-linejoin="round"/><path d="M14 108h9l4-7 6 12 4-5h9" fill="none" stroke="#46d369" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 90l14 17 14-17" fill="none" stroke="#e50914" stroke-width="4" stroke-linecap="round"/><rect x="52" y="104" width="16" height="15" rx="2.5" fill="#fff"/><rect x="55" y="108" width="10" height="3" rx="1.5" fill="#e50914"/><rect x="55" y="113" width="7" height="2.6" rx="1.3" fill="#9ca3af"/><rect x="50" y="74" width="20" height="20" rx="6" fill="#eec39e"/><circle cx="34" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="86" cy="56" r="5.5" fill="#f0c9a8"/><circle cx="34" cy="56" r="2.3" fill="#c98a5f"/><circle cx="86" cy="56" r="2.3" fill="#c98a5f"/><path d="M35 36q0-16 25-16t25 16l-1.5 27q-.8 15-11.5 22.5Q66 90 60 90q-6 0-11.5-4.5Q38 78 36.5 63Z" fill="#f6d9c2"/><path d="M34 52C32 38 34 24 44 15C52 7 68 6 78 13C87 19 89 34 86.5 52C85 42 82 34 74 30C64 25 50 25 42 31C37 35 35 43 34 52Z" fill="#14100d"/><path d="M37 44.5q8-3.2 16-1.2M67 43.3q8-2 16 1.2" fill="none" stroke="#b08968" stroke-width="3.6" stroke-linecap="round"/><path d="M60 56q2.5 9-1 12-3 2.4-6.5.4" fill="none" stroke="#c98a5f" stroke-width="2.8" stroke-linecap="round"/><path d="M33.5 48.5h25l-2.4 14q-.8 4.8-5.6 4.8h-8.4q-4.8 0-5.6-4.8Z" fill="#101216"/><path d="M61.5 48.5h25l-2.4 14q-.8 4.8-5.6 4.8h-8.4q-4.8 0-5.6-4.8Z" fill="#101216"/><path d="M58.5 51.5q1.5-2.2 3 0" fill="none" stroke="#101216" stroke-width="3.6" stroke-linecap="round"/><path d="M33.5 51 29 48.6M86.5 51 91 48.6" stroke="#101216" stroke-width="3.6" stroke-linecap="round"/><path d="M50 76.5q10 5 20 0" fill="none" stroke="#b85a48" stroke-width="3.2" stroke-linecap="round"/><path d="M54 81.5q6 2.4 12 0" fill="none" stroke="rgba(184,90,72,.4)" stroke-width="2" stroke-linecap="round"/><g transform="rotate(-8 93 103)"><rect x="73" y="89" width="42" height="30" rx="4" fill="#166534" stroke="#052e16" stroke-width="2"/><path d="M78 96h12M78 112h16M102 94v10M84 96v8" stroke="#86efac" stroke-width="2.2" stroke-linecap="round"/><rect x="88" y="97" width="14" height="12" rx="2" fill="#111827"/><path d="M91 97v-3M96 97v-3M101 97v-3M91 112v-3M96 112v-3M101 112v-3" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/><circle cx="79" cy="114" r="2.4" fill="#f5b50a"/><circle cx="109" cy="114" r="2.4" fill="#f5b50a"/></g><circle cx="74" cy="114" r="8" fill="#f6d9c2"/></symbol>
+    <symbol id="i-face-recruiter" viewBox="0 0 120 120"><path d="M22 108V52Q22 14 60 14t38 38v56q-12-8-15-26V42H37v40q-3 18-15 26Z" fill="#9a3412"/><path d="M6 120c3-22 25-33 54-33s51 11 54 33Z" fill="#17233f"/><path d="M46 90h28L60 114Z" fill="#fff"/><path d="M46 90l14 24 14-24-7-3-7 12-7-12Z" fill="#0f1830"/><circle cx="60" cy="106" r="3.6" fill="#f5b50a"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#e8a87c"/><ellipse cx="60" cy="54" rx="30" ry="33" fill="#f2c29b"/><path d="M30 50q0-31 30-32 30 1 30 32-8-16-21-20-21-6-32 5-5 5-7 15Z" fill="#b45309"/><circle cx="27" cy="71" r="5" fill="#f5b50a"/><path d="M38 46q7-4 14-1M68 45q7-3 14 1" fill="none" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="45" cy="55" rx="5.6" ry="4.5" fill="#fff"/><ellipse cx="75" cy="55" rx="5.6" ry="4.5" fill="#fff"/><circle cx="45" cy="55" r="2.9" fill="#166534"/><circle cx="75" cy="55" r="2.9" fill="#166534"/><circle cx="45" cy="55" r="1.4" fill="#120b06"/><circle cx="75" cy="55" r="1.4" fill="#120b06"/><path d="M60 59q3 7-1 10-3 2-5 0" fill="none" stroke="#c97e52" stroke-width="2.8" stroke-linecap="round"/><path d="M47 75q11 9 23 1" fill="none" stroke="#b23a48" stroke-width="3.4" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><path d="M100 100l13 14" stroke="#0b1f3a" stroke-width="11" stroke-linecap="round"/><g transform="rotate(-5 85 84)"><rect x="68" y="61" width="34" height="46" rx="4" fill="#fff"/><rect x="74" y="68" width="22" height="6.5" rx="3.2" fill="#1d7fe0"/><rect x="74" y="79" width="22" height="4" rx="2" fill="#cbd5e1"/><rect x="74" y="86" width="17" height="4" rx="2" fill="#cbd5e1"/><path d="M75 99l6.5 6.5L95 91" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="85" cy="84" r="31" fill="rgba(191,219,254,.16)" stroke="#0b1f3a" stroke-width="7"/><circle cx="111" cy="110" r="9" fill="#f2c29b"/><path d="M105 105q6-3 11 2" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-face-manager" viewBox="0 0 120 120"><path d="M6 120c3-23 24-33 54-33s51 10 54 33Z" fill="#f8fafc"/><path d="M44 90h32L60 118Z" fill="#6d28d9"/><path d="M55 92h10l-2 16h-6Z" fill="#f5b50a"/><path d="M44 90l16 28-14 2-8-24Z" fill="#e2e8f0"/><path d="M76 90L60 118l14 2 8-24Z" fill="#e2e8f0"/><path d="M34 98v22M86 98v22" stroke="#cbd5e1" stroke-width="3"/><rect x="20" y="104" width="17" height="14" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="2.4"/><rect x="24" y="97" width="4" height="11" rx="2" fill="#1d7fe0"/><rect x="30" y="98" width="4" height="10" rx="2" fill="#e50914"/><circle cx="90" cy="106" r="2.6" fill="#94a3b8"/><circle cx="90" cy="114" r="2.6" fill="#94a3b8"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#c97e52"/><circle cx="30" cy="55" r="8" fill="#d99a5c"/><circle cx="90" cy="55" r="8" fill="#d99a5c"/><ellipse cx="60" cy="53" rx="30" ry="33" fill="#e8b07d"/><circle cx="30" cy="40" r="11" fill="#e5e7eb"/><circle cx="90" cy="40" r="11" fill="#e5e7eb"/><circle cx="34" cy="30" r="8" fill="#f3f4f6"/><circle cx="86" cy="30" r="8" fill="#f3f4f6"/><path d="M43 39q17-5 34 0M46 45q14-4 28 0" fill="none" stroke="rgba(146,64,14,.35)" stroke-width="2.4" stroke-linecap="round"/><path d="M34 64q2 29 26 31 24-2 26-31l-8 1q-2 19-18 21-16-2-18-21Z" fill="#e5e7eb"/><path d="M36 49q9-6 19-2M65 47q10-4 19 2" fill="none" stroke="#f3f4f6" stroke-width="6" stroke-linecap="round"/><ellipse cx="46" cy="56" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="74" cy="56" rx="5.6" ry="4.4" fill="#fff"/><circle cx="46" cy="56" r="2.8" fill="#1c1008"/><circle cx="74" cy="56" r="2.8" fill="#1c1008"/><circle cx="47.1" cy="54.9" r="1" fill="#fff"/><circle cx="75.1" cy="54.9" r="1" fill="#fff"/><circle cx="46" cy="55" r="12.5" fill="none" stroke="#111827" stroke-width="3.6"/><circle cx="74" cy="55" r="12.5" fill="none" stroke="#111827" stroke-width="3.6"/><path d="M58.5 53h3M33.5 52 27 49M86.5 52 93 49" stroke="#111827" stroke-width="3.6" stroke-linecap="round"/><path d="M60 59q3 8-1 11-3 2-6 0" fill="none" stroke="#b96f35" stroke-width="3" stroke-linecap="round"/><ellipse cx="51" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(12 51 72)"/><ellipse cx="69" cy="72" rx="10" ry="5" fill="#f3f4f6" transform="rotate(-12 69 72)"/><path d="M50 78q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M50 78q10 8 20 0" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="82" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
+    <symbol id="i-face-engineer" viewBox="0 0 120 120"><path d="M8 120c3-21 23-31 52-31s49 10 52 31Z" fill="#14532d"/><path d="M42 91q18 13 36 0l-4 29H46Z" fill="#166534"/><path d="M54 102v11M66 102v11" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="52" y="72" width="16" height="20" rx="6" fill="#74431f"/><ellipse cx="60" cy="55" rx="30" ry="33" fill="#8d5524"/><circle cx="38" cy="32" r="11" fill="#160f0a"/><circle cx="56" cy="25" r="12" fill="#160f0a"/><circle cx="74" cy="28" r="11" fill="#160f0a"/><circle cx="87" cy="40" r="9" fill="#160f0a"/><circle cx="33" cy="44" r="9" fill="#160f0a"/><path d="M27 58a33 33 0 0 1 66 0" fill="none" stroke="#101820" stroke-width="7" stroke-linecap="round"/><rect x="17" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="85" y="50" width="18" height="30" rx="9" fill="#101820"/><rect x="22.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><rect x="90.5" y="58" width="7" height="14" rx="3.5" fill="#46d369"/><path d="M40 49q7-4 14-1M66 48q7-3 14 1" fill="none" stroke="#160f0a" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="47" cy="57" rx="5.8" ry="4.5" fill="#fff"/><ellipse cx="73" cy="57" rx="5.8" ry="4.5" fill="#fff"/><circle cx="47" cy="57" r="2.9" fill="#120b06"/><circle cx="73" cy="57" r="2.9" fill="#120b06"/><circle cx="48.2" cy="55.8" r="1.1" fill="#fff"/><circle cx="74.2" cy="55.8" r="1.1" fill="#fff"/><path d="M60 60q3 7-1 10-3 2-5 0" fill="none" stroke="#5f3a17" stroke-width="2.8" stroke-linecap="round"/><path d="M46 74q14 12 28 0-3 11-14 11t-14-11Z" fill="#fff"/><path d="M46 74q14 12 28 0" fill="none" stroke="#5f3a17" stroke-width="3" stroke-linecap="round"/><path d="M94 80q-2 15-19 17" fill="none" stroke="#101820" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="97" r="4.6" fill="#101820"/><circle cx="41" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/><circle cx="79" cy="67" r="5.4" fill="rgba(229,9,20,.20)"/></symbol>
+    <symbol id="i-face-family" viewBox="0 0 120 120"><path d="M0 120c2-19 17-28 41-28s39 9 41 28Z" fill="#7c2d12"/><path d="M48 120c2-17 15-25 34-25s32 8 34 25Z" fill="#0d5c46"/><rect x="33" y="70" width="15" height="18" rx="6" fill="#e8a87c"/><ellipse cx="41" cy="50" rx="26" ry="29" fill="#f2c29b"/><path d="M15 48Q13 15 42 14q27 0 25 30-7-13-20-17-19-5-27 6-4 6-5 15Z" fill="#3a2415"/><path d="M25 46q6-4 12-1M46 45q6-3 12 1" fill="none" stroke="#3a2415" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="32" cy="53" rx="5" ry="4" fill="#fff"/><ellipse cx="51" cy="53" rx="5" ry="4" fill="#fff"/><circle cx="32" cy="53" r="2.6" fill="#1c1410"/><circle cx="51" cy="53" r="2.6" fill="#1c1410"/><path d="M41 56q2 6-1 8" fill="none" stroke="#c97e52" stroke-width="2.6" stroke-linecap="round"/><path d="M30 68q11 9 22 0-3 8-11 8t-11-8Z" fill="#fff"/><circle cx="25" cy="62" r="5" fill="rgba(229,9,20,.22)"/><rect x="76" y="74" width="13" height="16" rx="5" fill="#a86a38"/><path d="M56 60q0-24 26-24t26 24v28q0 7-8 5V64H64v29q-8 2-8-5Z" fill="#1d1108"/><ellipse cx="82" cy="61" rx="22" ry="25" fill="#c68642"/><path d="M60 56q2-20 22-20t22 20q-8-11-22-11t-22 11Z" fill="#1d1108"/><ellipse cx="74" cy="62" rx="4.6" ry="3.7" fill="#fff"/><ellipse cx="90" cy="62" rx="4.6" ry="3.7" fill="#fff"/><circle cx="74" cy="62" r="2.4" fill="#1c1008"/><circle cx="90" cy="62" r="2.4" fill="#1c1008"/><path d="M72 74q10 8 20 0-3 8-10 8t-10-8Z" fill="#fff"/><path d="M72 74q10 8 20 0" fill="none" stroke="#b23a48" stroke-width="2.8" stroke-linecap="round"/><circle cx="66" cy="69" r="4.6" fill="rgba(229,9,20,.22)"/><path d="M60 114s-14-9-14-18c0-5.4 4-9 8.6-9 2.5 0 4.3 1.2 5.4 2.9 1.1-1.7 2.9-2.9 5.4-2.9 4.6 0 8.6 3.6 8.6 9 0 9-14 18-14 18Z" fill="#e50914"/></symbol>
   </defs>
 </svg>
 
@@ -1511,9 +1585,9 @@
     <svg aria-hidden="true"><use href="#i-vol"/></svg></button>
   <div class="picker-inner">
     <p class="picker-logo">Bharath</p>
-    <h1>Who&rsquo;s watching?</h1>
+    <h1 id="pickerTitle">Who&rsquo;s watching?</h1>
     <div class="profiles" id="profiles" role="group" aria-label="Viewer profiles"></div>
-    <p class="picker-note">Each profile is a different cut of the same story · Press Play for the trailer · Keys 1–5 work too</p>
+    <button class="manage-profiles" id="manageProfiles" type="button" aria-pressed="false">Manage Profiles</button>
   </div>
 </section>
 <noscript><style>.picker{display:none}#app{display:block !important;opacity:1;transform:none}body.locked{overflow:auto;height:auto}.hero-copy>*,.row,.section,.contact{opacity:1;transform:none}</style></noscript>
@@ -3402,14 +3476,30 @@
     b.setAttribute("aria-label","Watch as "+p.label+" — "+p.sub+" (key "+(i+1)+")");
     if(key==="bharath") b.classList.add("is-bharath");
     b.innerHTML = '<span class="avatar">'+icon(p.icon)+
-      (key==="bharath" ? '<span class="you-badge">Main character</span>' : "")+'</span>' +
+      (key==="bharath" ? '<span class="you-badge">Main character</span>' : "") +
+      '<span class="edit-badge" aria-hidden="true">'+icon("i-pencil")+'</span></span>' +
       '<span class="p-name">'+p.label+'</span>' +
       '<span class="p-sub">'+p.sub+'</span>' +
       '<span class="p-key" aria-hidden="true">'+(i+1)+'</span>';
     b.addEventListener("click", function(){ choose(key, b); });
     profilesBox.appendChild(b);
   });
+  var manageBtn = document.getElementById("manageProfiles");
+  var pickerTitle = document.getElementById("pickerTitle");
+  function setManaging(on){
+    picker.classList.toggle("managing", on);
+    manageBtn.textContent = on ? "Done" : "Manage Profiles";
+    manageBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    pickerTitle.innerHTML = on ? "Manage Profiles:" : "Who&rsquo;s watching?";
+  }
+  manageBtn.addEventListener("click", function(){
+    setManaging(!picker.classList.contains("managing"));
+  });
   function choose(key, btn){
+    if(picker.classList.contains("managing")){
+      showToast(PROFILES[key].label + " — " + PROFILES[key].sub);
+      return;
+    }
     if(picker.classList.contains("choosing") || cutBusy) return; /* one soft selection at a time */
     unlockUiAudio(); /* this tap unlocks interaction sounds; home stays silent */
     if(reduced || !btn){
@@ -3457,6 +3547,7 @@
     /* Entering home never starts narration: silent animated backdrop only. */
   }
   function openPicker(){
+    setManaging(false);
     modalPlayer.pause();
     picker.classList.remove("gone");
     document.body.classList.add("locked");
