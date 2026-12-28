@@ -1439,6 +1439,58 @@
     .profile .p-sub{font-size:10.5px}
     .manage-profiles{margin-top:42px;padding:8px 20px;font-size:12px}
   }
+
+  /* ---------- Who's watching: the very first picker, restored ----------
+     BIG colorful tiles, names below, and the tile shines while you
+     hover it: a bright band sweeps across the face again and again,
+     with a glow in the profile's own colour, until you move away. */
+  .picker{--tile:clamp(150px,15.8vw,212px);background:#141414}
+  .picker-inner{max-width:1240px}
+  .picker h1{margin-bottom:42px;font-size:clamp(38px,4.6vw,60px);font-weight:600}
+  .profiles{flex-wrap:wrap;gap:34px 28px}
+  .profile{width:var(--tile);gap:14px;color:#b3b3b3}
+  .profile .avatar{width:var(--tile);border:0;border-radius:16px;
+    background:linear-gradient(150deg,var(--c1),var(--c2));
+    box-shadow:0 18px 44px rgba(0,0,0,.55);
+    transition:transform .45s var(--ease-soft),box-shadow .45s var(--ease-soft)}
+  /* the shine band, parked off the left edge until hover */
+  .profile .avatar::after{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:46%;
+    z-index:2;pointer-events:none;
+    background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.28) 32%,
+      rgba(255,255,255,.72) 50%,rgba(255,255,255,.28) 68%,transparent 100%);
+    transform:translateX(-190%) skewX(-18deg)}
+  .profile .p-name{font-size:19px;font-weight:600;color:#d6d6d6}
+  .profile .p-sub{font-size:12px;color:#8c8c8c}
+  .profile:hover .avatar,.profile:focus-visible .avatar{
+    transform:scale(1.07) translateY(-6px);
+    box-shadow:0 30px 70px var(--glow),0 0 54px var(--glow),
+      0 0 0 3px rgba(255,255,255,.92)}
+  .profile:hover .avatar::after,.profile:focus-visible .avatar::after{
+    animation:tileShine 1.15s ease-in-out infinite}
+  @keyframes tileShine{
+    0%{transform:translateX(-190%) skewX(-18deg)}
+    62%,100%{transform:translateX(330%) skewX(-18deg)}}
+  .profile:hover .avatar svg,.profile:focus-visible .avatar svg{transform:scale(1.05)}
+  .profile:hover .p-name,.profile:focus-visible .p-name{color:#fff}
+  .profile:active .avatar{transform:scale(1.02)}
+  .manage-profiles{margin-top:58px}
+  @media (max-width:900px){
+    .picker{--tile:min(27vw,192px)}
+    .profiles{gap:30px 22px}
+  }
+  @media (max-width:640px){
+    .picker{--tile:min(41vw,172px);place-items:start center;
+      padding-top:calc(72px + env(safe-area-inset-top,0px))}
+    .picker h1{font-size:34px;margin-bottom:30px}
+    .profiles{gap:28px 18px;max-width:440px}
+    .profile{gap:10px}
+    .profile .p-name{font-size:16px}
+    .profile .p-sub{font-size:11px}
+    .manage-profiles{margin-top:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .profile:hover .avatar::after,.profile:focus-visible .avatar::after{animation:none}
+  }
 </style>
 </head>
 <body class="locked">
